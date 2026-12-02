@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | NeuroScan</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .history-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(30,70,120,0.07);
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            min-width: 650px;
+        }
+
+        .history-table th {
+            background: #eaf3ff;
+            color: #1764a8;
+            padding: 17px;
+            text-align: left;
+        }
+
+        .history-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e5eaf1;
+            color: #43516a;
+        }
+
+        .history-image {
+            width: 85px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .prediction-label {
+            display: inline-block;
+            padding: 7px 13px;
+            background: #eaf3ff;
+            color: #1764a8;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .confidence-label {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #718096;
+        }
+
+        @media(max-width: 600px) {
+            .history-container {
+                margin: 20px 10px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Neuro<span>Scan</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/history">Prediction History</a>
+    </div>
+</nav>
+
+<section class="upload-section">
+
+    <div class="section-heading">
+        <p class="tagline">YOUR ANALYSIS RECORDS</p>
+        <h2>Prediction History</h2>
+        <p>View your previously analyzed MRI images and AI results.</p>
+    </div>
+
+    <div class="history-container">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>MRI Image</th>
+                    <th>Prediction</th>
+                    <th>Confidence</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+                    <td>#{{ record[0] }}</td>
+
+                    <td>
+                        <img
+                            src="{{ url_for('uploaded_file', filename=record[1]) }}"
+                            class="history-image"
+                            alt="MRI scan">
+                    </td>
+
+                    <td>
+                        <span class="prediction-label">
+                            {{ record[2] }}
+                        </span>
+                    </td>
+
+                    <td class="confidence-label">
+                        {{ "%.2f"|format(record[3]) }}%
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4" class="empty-message">
+                        No prediction records available yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <a href="/" class="main-btn">Analyze New MRI Image</a>
+
+</section>
+
+<footer>
+    <p>NeuroScan | Brain Tumor Detection Project</p>
+    <p>Educational prototype only — not a medical diagnostic tool.</p>
+</footer>
+
+</body>
+</html>

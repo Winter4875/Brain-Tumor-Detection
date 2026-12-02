@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan | AI Brain Tumor Detection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8fc;
+            color: #172554;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #0f172a;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .login-btn {
+            border: 1px solid #38bdf8;
+            padding: 9px 20px;
+            border-radius: 7px;
+        }
+
+        .hero {
+            min-height: 570px;
+            padding: 85px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            background: linear-gradient(120deg, #eff6ff, #e0f2fe);
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 15px;
+            border-radius: 30px;
+            background: #dbeafe;
+            color: #0369a1;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 57px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+            color: #0f172a;
+        }
+
+        .hero h1 span {
+            color: #0284c7;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+        }
+
+        .primary-btn {
+            background: #0284c7;
+            color: white;
+        }
+
+        .secondary-btn {
+            border: 1px solid #0284c7;
+            color: #0369a1;
+        }
+
+        .hero-visual {
+            width: 390px;
+            min-width: 280px;
+            height: 340px;
+            border-radius: 25px;
+            background: linear-gradient(145deg, #0f172a, #075985);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+            position: relative;
+        }
+
+        .brain-icon {
+            font-size: 130px;
+        }
+
+        .scan-label {
+            position: absolute;
+            bottom: 25px;
+            color: #bae6fd;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .features {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: #0284c7;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .features h2,
+        .upload-section h2 {
+            font-size: 34px;
+            margin: 12px 0;
+            color: #0f172a;
+        }
+
+        .section-description {
+            color: #64748b;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            text-align: left;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 17px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* MRI upload section */
+        .upload-section {
+            padding: 70px 8%;
+            background: #eaf4fc;
+            text-align: center;
+            scroll-margin-top: 20px;
+        }
+
+        .upload-card {
+            max-width: 650px;
+            margin: 30px auto 0;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+        }
+
+        .upload-card p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .file-input {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 22px;
+            border: 2px dashed #93c5fd;
+            border-radius: 9px;
+            background: #f8fafc;
+        }
+
+        .upload-button {
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .upload-note {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .disclaimer {
+            margin: 50px 8%;
+            padding: 22px;
+            background: #fff7ed;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            color: #7c2d12;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                width: 100%;
+                max-width: 390px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero,
+            .features,
+            .upload-section {
+                padding: 55px 6%;
+            }
+
+            .disclaimer {
+                margin: 30px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Neuro<span>Scan</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            {% if session.get('user_id') %}
+                <a href="/dashboard">Dashboard</a>
+                <a href="/history">Prediction History</a>
+                <a href="/logout" class="login-btn">Logout</a>
+            {% else %}
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag">AI-POWERED MRI ANALYSIS</div>
+
+            <h1>
+                Smarter Brain MRI Analysis with
+                <span>Artificial Intelligence</span>
+            </h1>
+
+            <p>
+                NeuroScan is an educational AI-powered platform that analyzes
+                brain MRI images and predicts one of four categories:
+                Glioma, Meningioma, Pituitary, or No Tumor.
+            </p>
+
+            <div class="buttons">
+                {% if session.get('user_id') %}
+                    <a href="#upload" class="btn primary-btn">Start MRI Analysis</a>
+                    <a href="/dashboard" class="btn secondary-btn">View Dashboard</a>
+                {% else %}
+                    <a href="/register" class="btn primary-btn">Get Started</a>
+                    <a href="/login" class="btn secondary-btn">Login</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="brain-icon">🧠</div>
+            <div class="scan-label">NEUROSCAN AI SYSTEM</div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="section-tag">OUR FEATURES</div>
+        <h2>Intelligent MRI Analysis</h2>
+
+        <p class="section-description">
+            Explore the features of our AI-based brain MRI classification platform.
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>AI Classification</h3>
+                <p>Uses a trained deep learning model to classify MRI images into four predefined categories.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Predictions</h3>
+                <p>Processes uploaded MRI images and displays the predicted category and confidence score.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Prediction Dashboard</h3>
+                <p>View prediction statistics and monitor your previous MRI classification activity.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>User Accounts</h3>
+                <p>Register and log in to access your individual prediction history and dashboard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MRI UPLOAD SECTION -->
+    <section class="upload-section" id="upload">
+
+        <div class="section-tag">MRI IMAGE ANALYSIS</div>
+        <h2>Upload Your Brain MRI Image</h2>
+
+        <p class="section-description">
+            Select an MRI image to receive an AI-generated classification.
+        </p>
+
+        <div class="upload-card">
+
+            {% if session.get('user_id') %}
+
+                <form action="/predict" method="POST" enctype="multipart/form-data">
+
+                    <p>
+                        Choose a brain MRI image in JPG, JPEG or PNG format.
+                    </p>
+
+                    <input
+                        type="file"
+                        name="mri_image"
+                        class="file-input"
+                        accept=".jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <button type="submit" class="btn primary-btn upload-button">
+                        Analyze MRI Image
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p>Please log in to upload an MRI image and use the prediction system.</p>
+
+                <a href="/login" class="btn primary-btn">Login to Continue</a>
+
+            {% endif %}
+
+            <div class="upload-note">
+                Maximum file size: 10 MB | Supported formats: JPG, JPEG, PNG
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="disclaimer">
+        <strong>Important Medical Disclaimer:</strong>
+        NeuroScan is an educational and research prototype, not a medical
+        diagnostic system. Its predictions are not a substitute for
+        professional medical advice, radiologist interpretation, or clinical
+        examination. Always consult a qualified healthcare professional.
+    </div>
+
+    <footer>
+        <p>© 2026 NeuroScan | AI-Based Brain Tumor Detection Project</p>
+    </footer>
+
+</body>
+</html>

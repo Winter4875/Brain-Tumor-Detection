@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result | NeuroScan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(30,70,120,0.08);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .mri-preview {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #dce5ef;
+        }
+
+        .prediction-card {
+            background: #eaf3ff;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .prediction-card h2 {
+            color: #1764a8;
+            font-size: 28px;
+            margin: 12px 0;
+        }
+
+        .confidence {
+            font-size: 32px;
+            font-weight: bold;
+            color: #16834a;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 650px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Neuro<span>Scan</span></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/history">Prediction History</a>
+    </div>
+</nav>
+
+<section class="upload-section">
+    <div class="section-heading">
+        <p class="tagline">AI-POWERED MRI ANALYSIS</p>
+        <h2>Analysis Result</h2>
+        <p>Your MRI image has been processed by the AI model.</p>
+    </div>
+
+    <div class="result-container">
+        <div class="result-grid">
+
+            <div>
+                <h3 style="margin-bottom: 15px;">Uploaded MRI Image</h3>
+                <img
+                    src="{{ url_for('uploaded_file', filename=filename) }}"
+                    class="mri-preview"
+                    alt="Uploaded MRI scan">
+            </div>
+
+            <div class="prediction-card">
+                <p class="tagline">MODEL PREDICTION</p>
+                <h2>{{ prediction }}</h2>
+
+                <p>Model Confidence</p>
+                <div class="confidence">
+                    {{ "%.2f"|format(confidence) }}%
+                </div>
+
+                <p style="margin-top: 20px; color: #526078;">
+                    Image: {{ filename }}
+                </p>
+            </div>
+
+        </div>
+
+        <p style="margin-top: 25px; color: #b45309;">
+            Educational AI result only. This is not a medical diagnosis.
+        </p>
+
+        <a href="/" class="main-btn" style="margin-top: 20px;">
+            Analyze Another Image
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>NeuroScan | Brain Tumor Detection Project</p>
+    <p>Educational prototype only — not a medical diagnostic tool.</p>
+</footer>
+
+</body>
+</html>

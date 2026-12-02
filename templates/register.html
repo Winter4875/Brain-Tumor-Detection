@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | NeuroScan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .auth-card {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(30,70,120,.08);
+            text-align: left;
+        }
+        .auth-card input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0 20px;
+            border: 1px solid #d8e1ed;
+            border-radius: 8px;
+        }
+        .auth-card button {
+            width: 100%;
+        }
+        .auth-card a {
+            color: #2878e5;
+        }
+        .error {
+            color: #c0392b;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Neuro<span>Scan</span></div>
+    <div class="nav-links"><a href="/">Home</a></div>
+</nav>
+
+<section class="upload-section">
+    <div class="section-heading">
+        <p class="tagline">JOIN NEUROSCAN</p>
+        <h2>Create Account</h2>
+        <p>Register to access your MRI prediction history.</p>
+    </div>
+
+    <form class="auth-card" method="POST">
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <label>Full Name</label>
+        <input type="text" name="name" required maxlength="80"
+               placeholder="Enter your name">
+
+        <label>Email Address</label>
+        <input type="email" name="email" required maxlength="120"
+               placeholder="Enter your email">
+
+        <label>Password</label>
+        <input type="password" name="password" required minlength="8"
+               placeholder="At least 8 characters">
+
+        <button type="submit" class="main-btn">Register</button>
+
+        <p style="margin-top:20px;">
+            Already registered? <a href="/login">Login here</a>
+        </p>
+    </form>
+</section>
+
+<footer>
+    <p>NeuroScan | Educational AI Project</p>
+</footer>
+
+</body>
+</html>
